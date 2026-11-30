@@ -18,7 +18,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: docker build -t cicd-demo-s2:ci .
+      - run: docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t cicd-demo-s2:ci .
       - run: docker run -d --name cicd-demo-s2-ci -p 127.0.0.1:3000:3000 cicd-demo-s2:ci
       - name: Vérifier la santé
         run: |
